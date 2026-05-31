@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BiteWell™ Institute | Dominik Protocol</title>
+  <meta name="description" content="Satirický pseudo-vědecký Gen Z web o komářích kousnutích. Bez backendu, bez Reactu, bez skutečné medicíny." />
+  <style>
+    :root {
+      --ink: #10131a;
+      --muted: #596273;
+      --paper: #f7fbff;
+      --card: rgba(255, 255, 255, 0.82);
+      --line: rgba(16, 19, 26, 0.12);
+      --blue: #235cff;
+      --cyan: #25d4e8;
+      --green: #39d98a;
+      --red: #ff4b5c;
+      --red-dark: #b91c2f;
+      --yellow: #ffcc4d;
+      --violet: #7c3aed;
+      --shadow: 0 24px 70px rgba(23, 39, 68, 0.18);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(37, 212, 232, 0.30), transparent 28rem),
+        radial-gradient(circle at 95% 5%, rgba(255, 75, 92, 0.18), transparent 25rem),
+        radial-gradient(circle at 50% 100%, rgba(57, 217, 138, 0.22), transparent 26rem),
+        linear-gradient(180deg, #eef8ff 0%, #fbfdff 48%, #f6fff9 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(16, 19, 26, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 19, 26, 0.035) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.65), transparent 75%);
+      z-index: -1;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(247, 251, 255, 0.76);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 60% 38%, #fff 0 3px, transparent 4px),
+        linear-gradient(135deg, var(--red), var(--violet));
+      box-shadow: 0 12px 30px rgba(255, 75, 92, 0.28);
+      color: white;
+      font-size: 17px;
+    }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .navlinks a { transition: 160ms ease; }
+    .navlinks a:hover { color: var(--ink); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--green);
+      box-shadow: 0 0 0 6px rgba(57, 217, 138, 0.12);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 42px;
+      align-items: center;
+      padding: 72px 0 44px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 22px;
+      font-size: clamp(48px, 7.2vw, 96px);
+      line-height: 0.92;
+      letter-spacing: -0.085em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(95deg, var(--red), var(--violet), var(--blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      max-width: 690px;
+      color: #3f4859;
+      font-size: clamp(18px, 2vw, 23px);
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 19px;
+      border-radius: 16px;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, var(--ink), #30394d);
+      box-shadow: 0 18px 36px rgba(16, 19, 26, 0.20);
+    }
+
+    .btn-ghost {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--line);
+    }
+
+    .fineprint {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .lab-card {
+      position: relative;
+      border: 1px solid var(--line);
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .lab-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255,255,255,0.95), transparent 11rem),
+        linear-gradient(135deg, rgba(255,255,255,0.6), transparent);
+      pointer-events: none;
+    }
+
+    .dashboard {
+      min-height: 560px;
+      padding: 28px;
+    }
+
+    .dashboard > * { position: relative; }
+
+    .dash-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .dash-title {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dash-name {
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: -0.07em;
+      margin-top: 6px;
+    }
+
+    .status-chip {
+      border: 1px solid rgba(255, 75, 92, 0.25);
+      background: rgba(255, 75, 92, 0.10);
+      color: var(--red-dark);
+      border-radius: 999px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .score-circle {
+      width: 230px;
+      height: 230px;
+      margin: 18px auto 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background:
+        conic-gradient(var(--red) 0 78%, rgba(16, 19, 26, 0.08) 78% 100%);
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(16, 19, 26, 0.08), 0 26px 60px rgba(255, 75, 92, 0.20);
+    }
+
+    .score-circle::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.92);
+      box-shadow: inset 0 0 0 1px rgba(16, 19, 26, 0.08);
+    }
+
+    .score-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .score-number {
+      font-size: 66px;
+      line-height: 0.9;
+      font-weight: 1000;
+      letter-spacing: -0.09em;
+    }
+
+    .score-label {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .metric-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.68);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .metric-row span:last-child { color: var(--muted); }
+
+    .bar {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(16, 19, 26, 0.08);
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    .bar.red > i { background: linear-gradient(90deg, var(--red), var(--yellow)); }
+    .bar.green > i { background: linear-gradient(90deg, var(--green), var(--cyan)); }
+    .bar.violet > i { background: linear-gradient(90deg, var(--violet), var(--blue)); }
+
+    .floating-bite {
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 75, 92, 0.16);
+      border: 1px solid rgba(255, 75, 92, 0.22);
+      animation: floaty 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .floating-bite::after {
+      content: "";
+      position: absolute;
+      inset: 38%;
+      border-radius: 50%;
+      background: rgba(255, 75, 92, 0.55);
+    }
+
+    .b1 { width: 44px; height: 44px; top: 8%; right: 9%; }
+    .b2 { width: 28px; height: 28px; bottom: 20%; left: 6%; animation-delay: -1.5s; }
+    .b3 { width: 20px; height: 20px; top: 47%; right: 7%; animation-delay: -3s; }
+
+    @keyframes floaty {
+      0%, 100% { transform: translate3d(0,0,0); }
+      50% { transform: translate3d(0,-16px,0); }
+    }
+
+    section { padding: 48px 0; }
+
+    .section-head {
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+
+    .section-head.center {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    h2 {
+      font-size: clamp(34px, 4.4vw, 62px);
+      line-height: 0.98;
+      letter-spacing: -0.075em;
+      margin-bottom: 14px;
+    }
+
+    .section-copy {
+      color: #475164;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: 0 15px 46px rgba(23, 39, 68, 0.09);
+      padding: 22px;
+      overflow: hidden;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 22px;
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 0;
+    }
+
+    .claim {
+      margin-top: 18px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(16, 19, 26, 0.045);
+      color: #374151;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      border: 1px dashed rgba(16, 19, 26, 0.18);
+    }
+
+    .number {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(35, 92, 255, 0.12), rgba(37, 212, 232, 0.22));
+      color: var(--blue);
+      font-weight: 1000;
+    }
+
+    .abstract {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .paper {
+      padding: 28px;
+      border: 1px solid rgba(16, 19, 26, 0.16);
+      background: rgba(255,255,255,0.88);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .paper small {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-weight: 950;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .paper h3 {
+      font-size: 31px;
+      letter-spacing: -0.055em;
+      margin-bottom: 14px;
+    }
+
+    .paper p {
+      color: #3f4859;
+      line-height: 1.68;
+      margin-bottom: 14px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 18px;
+      font-size: 14px;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 14px 13px;
+      border-bottom: 1px solid rgba(16, 19, 26, 0.09);
+      text-align: left;
+    }
+
+    .data-table th {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      background: rgba(16, 19, 26, 0.04);
+    }
+
+    .data-table td:last-child { font-weight: 900; }
+
+    .graph-card {
+      min-height: 100%;
+      padding: 22px;
+    }
+
+    .fake-graph {
+      height: 270px;
+      margin-top: 24px;
+      border-left: 2px solid rgba(16, 19, 26, 0.20);
+      border-bottom: 2px solid rgba(16, 19, 26, 0.20);
+      position: relative;
+      background:
+        linear-gradient(rgba(16, 19, 26, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 19, 26, 0.055) 1px, transparent 1px);
+      background-size: 100% 25%, 20% 100%;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .fake-graph svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .axis-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      position: absolute;
+    }
+
+    .axis-x { bottom: -30px; right: 0; }
+    .axis-y { top: -8px; left: 8px; }
+
+    .result-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .quiz {
+      padding: 26px;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.78);
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-group {
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(16, 19, 26, 0.09);
+    }
+
+    .quiz-group h3 {
+      margin-bottom: 12px;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .option {
+      display: block;
+      cursor: pointer;
+      margin: 9px 0;
+    }
+
+    .option input { position: absolute; opacity: 0; }
+
+    .option span {
+      display: block;
+      padding: 13px 14px;
+      border-radius: 15px;
+      border: 1px solid rgba(16, 19, 26, 0.10);
+      background: rgba(255,255,255,0.7);
+      color: #3f4859;
+      font-weight: 750;
+      transition: 160ms ease;
+    }
+
+    .option input:checked + span {
+      border-color: rgba(35, 92, 255, 0.46);
+      background: rgba(35, 92, 255, 0.08);
+      color: var(--ink);
+      box-shadow: 0 10px 24px rgba(35, 92, 255, 0.10);
+    }
+
+    .diagnosis {
+      position: sticky;
+      top: 96px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255, 75, 92, 0.18);
+      background:
+        radial-gradient(circle at 80% 0%, rgba(255, 75, 92, 0.18), transparent 15rem),
+        rgba(255,255,255,0.82);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .diagnosis h3 {
+      font-size: 35px;
+      line-height: 1;
+      letter-spacing: -0.06em;
+      margin-bottom: 14px;
+    }
+
+    .diagnosis p {
+      color: #475164;
+      line-height: 1.62;
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 22px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 8px 10px;
+      background: rgba(16, 19, 26, 0.06);
+      color: #30394d;
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .certificate {
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(16, 19, 26, 0.18);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.94), rgba(255,255,255,0.72)),
+        repeating-linear-gradient(45deg, rgba(35, 92, 255, 0.05) 0 10px, transparent 10px 20px);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .certificate::after {
+      content: "BITE-PILLED";
+      position: absolute;
+      right: -28px;
+      top: 34px;
+      transform: rotate(18deg);
+      color: rgba(255, 75, 92, 0.10);
+      font-size: 72px;
+      font-weight: 1000;
+      letter-spacing: -0.08em;
+      pointer-events: none;
+    }
+
+    .cert-inner {
+      position: relative;
+      z-index: 1;
+      border: 1px dashed rgba(16, 19, 26, 0.25);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      background: rgba(255,255,255,0.48);
+    }
+
+    .cert-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .cert-name {
+      font-size: clamp(42px, 7vw, 86px);
+      line-height: 0.95;
+      font-weight: 1000;
+      letter-spacing: -0.09em;
+      margin-bottom: 18px;
+    }
+
+    .cert-text {
+      max-width: 720px;
+      margin: 0 auto 22px;
+      color: #3f4859;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .signature-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .signature {
+      border-top: 1px solid rgba(16, 19, 26, 0.18);
+      padding-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .experts .card {
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,75,92,0.14), rgba(124,58,237,0.16));
+      font-size: 28px;
+    }
+
+    .expert-role {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .quote {
+      margin-top: auto;
+      color: #30394d !important;
+      font-weight: 800;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.72);
+      border-radius: 17px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 950;
+      letter-spacing: -0.02em;
+    }
+
+    details p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    .footer {
+      padding: 50px 0 60px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .disclaimer {
+      border: 1px solid rgba(255, 75, 92, 0.22);
+      background: rgba(255, 75, 92, 0.08);
+      color: #6d2430;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
+      font-weight: 750;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 100;
+      width: min(520px, calc(100% - 36px));
+      transform: translate(-50%, 140%);
+      opacity: 0;
+      transition: 220ms ease;
+      border: 1px solid rgba(16, 19, 26, 0.12);
+      border-radius: 18px;
+      padding: 16px 17px;
+      background: rgba(16, 19, 26, 0.92);
+      color: white;
+      box-shadow: 0 18px 40px rgba(16, 19, 26, 0.24);
+      font-weight: 850;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    .microcopy {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 22px;
+    }
+
+    .microcopy span {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(16, 19, 26, 0.10);
+      color: #475164;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    @media (max-width: 920px) {
+      .hero, .abstract, .result-box { grid-template-columns: 1fr; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .dashboard { min-height: auto; }
+      .diagnosis { position: static; }
+      .navlinks { display: none; }
+      .hero { padding-top: 46px; }
+      .signature-row { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .topbar, .hero, #science, #method, #quiz, #experts, #faq, .footer, .btn { display: none !important; }
+      body { background: white; }
+      #certificate { padding: 0; }
+      .wrap { width: 100%; }
+      .certificate { box-shadow: none; border: 2px solid #222; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a href="#top" class="brand" aria-label="BiteWell Institute home">
+        <span class="brand-mark">bzz</span>
+        <span>BiteWell™ Institute</span>
+      </a>
+      <nav class="navlinks" aria-label="Hlavní navigace">
+        <a href="#science">Výzkum</a>
+        <a href="#method">Metodologie</a>
+        <a href="#quiz">Dominik Protocol</a>
+        <a href="#certificate">Certifikát</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <span class="pill"><span class="dot"></span> Evidence-adjacent</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="kicker">Institut aplikované svědivosti · BZZ-404</div>
+        <h1>Komáří kousnutí jako <span class="gradient-text">micro‑wellness event</span>.</h1>
+        <p class="lead">Stop říkat „jsem poštípaný“. Začni říkat: „Moje kůže právě prochází zpětnovazebním procesem s přírodou.“ Seriózně vypadající, vědecky nepodložený a společensky zbytečný web pro Dominika.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#quiz">Spustit Dominik Protocol</a>
+          <button class="btn btn-ghost" type="button" id="fakeDataBtn">Přegenerovat falešná data</button>
+        </div>
+        <p class="fineprint">*Tento web je satira. Komáři nejsou zdravá terapie. Nevyhledávej kousnutí. Použij repelent, síťku a zdravý rozum.</p>
+        <div class="microcopy" aria-label="Gen Z microcopy">
+          <span>new bite just dropped</span>
+          <span>itchmaxxing</span>
+          <span>skin notification</span>
+          <span>character development</span>
+        </div>
+      </div>
+
+      <aside class="lab-card dashboard" aria-label="Dominikův BiteWell dashboard">
+        <span class="floating-bite b1"></span>
+        <span class="floating-bite b2"></span>
+        <span class="floating-bite b3"></span>
+        <div class="dash-head">
+          <div>
+            <div class="dash-title">Dominikův dnešní</div>
+            <div class="dash-name">BITE SCORE</div>
+          </div>
+          <div class="status-chip">KOTNÍKOVÝ STOIK</div>
+        </div>
+        <div class="score-circle" id="scoreCircle" style="background: conic-gradient(var(--red) 0 78%, rgba(16, 19, 26, 0.08) 78% 100%);">
+          <div class="score-inner">
+            <div class="score-number" id="biteScore">78</div>
+            <div class="score-label">aura-bite</div>
+          </div>
+        </div>
+        <div class="metric-list">
+          <div class="metric">
+            <div class="metric-row"><span>Svědivostní index</span><span id="itchValue">82 %</span></div>
+            <div class="bar red"><i id="itchBar" style="--w: 82%;"></i></div>
+          </div>
+          <div class="metric">
+            <div class="metric-row"><span>Letní aura</span><span id="auraValue">91 %</span></div>
+            <div class="bar green"><i id="auraBar" style="--w: 91%;"></i></div>
+          </div>
+          <div class="metric">
+            <div class="metric-row"><span>Vědecká validita</span><span id="scienceValue">3 %</span></div>
+            <div class="bar violet"><i id="scienceBar" style="--w: 3%;"></i></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="science">
+      <div class="wrap">
+        <div class="section-head center">
+          <span class="pill">Why bites work* · *they don’t</span>
+          <h2>7 bezpečně nepravdivých důvodů, proč je kousnutí biohack.</h2>
+          <p class="section-copy">Níže uvedené teorie prošly nulou klinických testů, jedním Google Sheetem a kolektivním pocitem, že pupínek na kotníku potřebuje lepší PR.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="number">01</div>
+            <h3>Trénink trpělivosti</h3>
+            <p>Svědí to. Ty se nepoškrábeš. To není utrpení, to je stoicismus s pupínkem.</p>
+            <div class="claim">Hypotéza: 14 sekund bez škrábání = +0,8 vnitřního mnicha.</div>
+          </article>
+          <article class="card">
+            <div class="number">02</div>
+            <h3>Epidermální crossfit</h3>
+            <p>Běžný gym trénuje svaly. Komár trénuje charakter, kůži a schopnost dramaticky ukázat kotník.</p>
+            <div class="claim">Micro-resilience loop: „au, ale zvládnu to“.</div>
+          </article>
+          <article class="card">
+            <div class="number">03</div>
+            <h3>Přírodní push notifikace</h3>
+            <p>Telefon ti napíše zprávu. Komár ti napíše přímo do kůže. Bez Wi‑Fi. Bez opt-outu.</p>
+            <div class="claim">Komáří kousnutí je jediná notifikace, kterou nejde vypnout v nastavení.</div>
+          </article>
+          <article class="card">
+            <div class="number">04</div>
+            <h3>Letní autenticita</h3>
+            <p>Člověk bez komářího kousnutí v červenci působí podezřele. Byl vůbec venku?</p>
+            <div class="claim">Jedno kousnutí na kotníku = +23 vibe jednotek outdoor credibility.</div>
+          </article>
+          <article class="card">
+            <div class="number">05</div>
+            <h3>Aura boost</h3>
+            <p>Komár si vybírá. Být kousnut znamená být vybrán. Ne nutně dobře, ale vybrán.</p>
+            <div class="claim">Komáři detekují auru, CO₂ a lidi, kteří říkají „mě nikdy neštípou“.</div>
+          </article>
+          <article class="card">
+            <div class="number">06</div>
+            <h3>Sociální bonding</h3>
+            <p>„Tebe taky žerou?“ je nejrychlejší small talk mezi lidmi, kteří ztratili důstojnost.</p>
+            <div class="claim">Sdílené stěžování posiluje komunitu rychleji než řeči o počasí.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="wrap abstract">
+        <div class="paper">
+          <small>Abstract · Journal of Applied Itchology</small>
+          <h3>Studie BZZ‑404</h3>
+          <p>Tento dokument zkoumá transformační potenciál komárem zprostředkovaných dermálních mikro‑eventů v pozdně letním prostředí.</p>
+          <p>Vzorek tvořilo 12 lidí, 1 Dominik, 47 komárů a 0 etických komisí. Výsledek: 91 % účastníků uvedlo, že po kousnutí „něco cítili“. Závěr: signifikantní, ale hlavně zbytečné.</p>
+          <table class="data-table" aria-label="Falešná metodologická tabulka">
+            <thead>
+              <tr><th>Metrika</th><th>Popis</th><th>Výsledek</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>S.I.</td><td>Svědivostní index</td><td>82 %</td></tr>
+              <tr><td>AURA‑BITE™</td><td>Přitažlivost pro hmyz s přehnaným sebevědomím</td><td>high</td></tr>
+              <tr><td>K.O.M.Á.R.</td><td>Kožní Optimismus Měřený Anekdotickou Reaktivitou</td><td>neklidný</td></tr>
+              <tr><td>BZZ Factor</td><td>Bzučení za minutu dělené ochotou zůstat venku</td><td>404</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="paper graph-card">
+          <small>Graf 1 · recenzováno přírodou</small>
+          <h3>Počet kousnutí vs. pocit, že léto je skutečné</h3>
+          <p>Křivka prudce stoupá do tří kousnutí. Poté se překlápí do existenciální otázky: „Proč zrovna já?“</p>
+          <div class="fake-graph" aria-label="Falešný graf">
+            <svg viewBox="0 0 420 260" role="img" aria-label="Křivka letní autentičnosti">
+              <defs>
+                <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#235cff" />
+                  <stop offset="0.55" stop-color="#25d4e8" />
+                  <stop offset="1" stop-color="#ff4b5c" />
+                </linearGradient>
+              </defs>
+              <path d="M 10 232 C 52 205, 83 120, 130 82 S 222 58, 270 74 S 341 126, 392 35" fill="none" stroke="url(#lineGradient)" stroke-width="8" stroke-linecap="round" />
+              <circle cx="130" cy="82" r="8" fill="#235cff" />
+              <circle cx="270" cy="74" r="8" fill="#25d4e8" />
+              <circle cx="392" cy="35" r="8" fill="#ff4b5c" />
+            </svg>
+            <span class="axis-label axis-y">summer main character energy</span>
+            <span class="axis-label axis-x">počet kousnutí →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="pill">Dominik Protocol · v0.3</span>
+          <h2>Zjisti, jaký typ kousnutého člověka jsi.</h2>
+          <p class="section-copy">Odpovědi mění diagnózu čistě klientsky v prohlížeči. Žádný backend, žádné cookies, žádná věda.</p>
+        </div>
+
+        <div class="result-box">
+          <form class="quiz" id="biteQuiz">
+            <div class="quiz-group">
+              <h3>1. Kde tě komáři koušou nejčastěji?</h3>
+              <label class="option"><input type="radio" name="q1" value="kotnik" checked><span>Kotník — lowkey oběť přírody</span></label>
+              <label class="option"><input type="radio" name="q1" value="ruka"><span>Ruka — praktický snack</span></label>
+              <label class="option"><input type="radio" name="q1" value="krk"><span>Krk — komár má filmový vkus</span></label>
+              <label class="option"><input type="radio" name="q1" value="vsude"><span>Všude — all‑inclusive resort</span></label>
+            </div>
+            <div class="quiz-group">
+              <h3>2. Co uděláš po kousnutí?</h3>
+              <label class="option"><input type="radio" name="q2" value="ignor"><span>Říkám si, že to budu ignorovat</span></label>
+              <label class="option"><input type="radio" name="q2" value="scratch" checked><span>Okamžitě se škrábu a tvářím se vědecky</span></label>
+              <label class="option"><input type="radio" name="q2" value="google"><span>Googluju, jestli mám umřít</span></label>
+              <label class="option"><input type="radio" name="q2" value="lore"><span>Přijmu to jako součást lore</span></label>
+            </div>
+            <div class="quiz-group">
+              <h3>3. Jaký je tvůj vztah k bzučení u ucha?</h3>
+              <label class="option"><input type="radio" name="q3" value="panic"><span>Okamžitý survival režim</span></label>
+              <label class="option"><input type="radio" name="q3" value="zen" checked><span>Tvářím se klidně, uvnitř kolaps</span></label>
+              <label class="option"><input type="radio" name="q3" value="hunt"><span>Zapínám režim lovec‑sběrač</span></label>
+              <label class="option"><input type="radio" name="q3" value="accept"><span>Říkám si: „tohle je moje cesta“</span></label>
+            </div>
+            <button class="btn btn-primary" type="submit">Vygenerovat pseudodiagnózu</button>
+          </form>
+
+          <aside class="diagnosis" aria-live="polite">
+            <div class="kicker">Výsledek pro Dominika</div>
+            <h3 id="diagnosisTitle">The Chosen Snack</h3>
+            <p id="diagnosisText">Dominiku, podle našeho vysoce grafického a nízce ověřeného modelu nejsi oběť. Jsi prémiová destinace. Komáři tě nevnímají jako člověka, ale jako limitovanou edici letního menu.</p>
+            <div class="badge-list" id="diagnosisBadges">
+              <span class="badge">BITE‑PILLED™</span>
+              <span class="badge">Kotníkový stoik</span>
+              <span class="badge">Dermatological side quest</span>
+            </div>
+            <p><strong>Mantra:</strong> <span id="mantra">„Nejsem poštípaný. Jsem peer‑reviewed přírodou.“</span></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificate">
+      <div class="wrap">
+        <div class="certificate">
+          <div class="cert-inner">
+            <div class="cert-label">Certificate of Advanced Itch Resilience</div>
+            <div class="cert-name">Dominik</div>
+            <p class="cert-text">Tímto se potvrzuje, že výše uvedený jedinec úspěšně přežil nejméně jedno komáří kousnutí, zachoval základní společenskou funkčnost a projevil potenciál stát se ambasadorem moderní svědivosti.</p>
+            <div class="badge-list" style="justify-content:center;">
+              <span class="badge">Úroveň: Kotníkový stoik</span>
+              <span class="badge">Specializace: Pasivní rezistence</span>
+              <span class="badge">Validita: pocitová</span>
+            </div>
+            <div class="signature-row">
+              <div class="signature">Prof. Dr. Leona Pupínková</div>
+              <div class="signature">Komár č. 17</div>
+              <div class="signature">Nezávislá síťka do okna</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-actions" style="justify-content:center;">
+          <button class="btn btn-ghost" type="button" onclick="window.print()">Vytisknout certifikát</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="experts" class="experts">
+      <div class="wrap">
+        <div class="section-head center">
+          <span class="pill">Co říkají odborníci*</span>
+          <h2>*Odborníci na fonty, grafy a svědivou dramaturgii.</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="avatar">🧪</div>
+            <h3>Dr. Viktor Hemoglobín, PhD</h3>
+            <div class="expert-role">Vedoucí mikrokomfortu</div>
+            <p class="quote">„Komáří kousnutí je malá červená tečka na mapě osobního růstu.“</p>
+          </article>
+          <article class="card">
+            <div class="avatar">📈</div>
+            <h3>Mgr. Simona Štípaná</h3>
+            <div class="expert-role">Behaviorální svědoložka</div>
+            <p class="quote">„Nejde o kousnutí. Jde o příběh, který si kolem něj vytvoříme.“</p>
+          </article>
+          <article class="card">
+            <div class="avatar">🦟</div>
+            <h3>Komár č. 17</h3>
+            <div class="expert-role">Externí konzultant</div>
+            <p class="quote">„Bzz.“</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap grid-2">
+        <div class="section-head">
+          <span class="pill">FAQ · frequently asked quacks</span>
+          <h2>Otázky, které by měl položit každý skeptický kotník.</h2>
+        </div>
+        <div>
+          <details open>
+            <summary>Je komáří kousnutí opravdu zdravé?</summary>
+            <p>Ne. Ale zní lépe, když tomu říkáš mikrobiologický charakterový checkpoint.</p>
+          </details>
+          <details>
+            <summary>Mám se nechat kousat schválně?</summary>
+            <p>Ne. BiteWell™ doporučuje pasivní přijetí již vzniklé tragédie, nikoli aktivní vyhledávání létajících jehel.</p>
+          </details>
+          <details>
+            <summary>Proč to tak svědí?</summary>
+            <p>Protože příroda má špatný UX design.</p>
+          </details>
+          <details>
+            <summary>Proč komáři koušou hlavně mě?</summary>
+            <p>Podle našeho výzkumu máš buď výjimečnou krevní značku, nebo prostě stojíš moc blízko lampy.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="disclaimer">BiteWell™ je satirický projekt. Nejde o zdravotní doporučení, vědecký zdroj ani výzvu k tomu nechat se štípat. Komáři mohou být reálně rizikoví a obecně je lepší používat repelent, síťky a zdravý rozum. Všechna tvrzení na tomto webu byla recenzována třemi komáry v laboratorním plášti.</div>
+      <div>© 2026 BiteWell™ Institute for Applied Itchology. Clinically unhinged. Evidence-adjacent. No backend. No React. No actual science.</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Falešná data byla přegenerována. Vědecká validita zůstává podezřele nízká.</div>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+
+    function setMetric(idValue, idBar, value) {
+      $(idValue).textContent = value + ' %';
+      $(idBar).style.setProperty('--w', value + '%');
+    }
+
+    function showToast(text) {
+      const toast = $('#toast');
+      toast.textContent = text;
+      toast.classList.add('show');
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function regenerateFakeData() {
+      const bite = Math.floor(70 + Math.random() * 24);
+      const itch = Math.floor(63 + Math.random() * 34);
+      const aura = Math.floor(76 + Math.random() * 21);
+      const science = Math.floor(1 + Math.random() * 7);
+      $('#biteScore').textContent = bite;
+      $('#scoreCircle').style.background = `conic-gradient(var(--red) 0 ${bite}%, rgba(16, 19, 26, 0.08) ${bite}% 100%)`;
+      setMetric('#itchValue', '#itchBar', itch);
+      setMetric('#auraValue', '#auraBar', aura);
+      setMetric('#scienceValue', '#scienceBar', science);
+      showToast('Falešná data byla přegenerována. Vědecká validita: ' + science + ' %.');
+    }
+
+    $('#fakeDataBtn').addEventListener('click', regenerateFakeData);
+
+    const profiles = {
+      chosen: {
+        title: 'The Chosen Snack',
+        text: 'Dominiku, podle našeho vysoce grafického a nízce ověřeného modelu nejsi oběť. Jsi prémiová destinace. Komáři tě nevnímají jako člověka, ale jako limitovanou edici letního menu.',
+        badges: ['BITE‑PILLED™', 'Kotníkový stoik', 'Dermatological side quest'],
+        mantra: '„Nejsem poštípaný. Jsem peer‑reviewed přírodou.“'
+      },
+      monk: {
+        title: 'Itch Monk',
+        text: 'Tvůj vztah ke svědění je duchovní, ne praktický. Když ostatní škrábou, ty pozoruješ. Když ostatní nadávají, ty vytváříš vnitřního mnicha.',
+        badges: ['Mindfulness hardmode', 'Pupínkový zen', '14 sekund bez škrábání'],
+        mantra: '„Svědění je jen myšlenka, která neumí odejít.“'
+      },
+      resort: {
+        title: 'All‑Inclusive Resort',
+        text: 'Komáři tě neberou jako člověka, ale jako destinaci. Máš přirozenou schopnost přitahovat hmyz, situace a komentáře typu „ty vole, tebe to sežralo“.',
+        badges: ['Premium snack', 'Outdoor credibility', 'BZZ factor 404'],
+        mantra: '„Moje aura má snídani v ceně.“'
+      },
+      hunter: {
+        title: 'Noční Lovec',
+        text: 'Bzučení u ucha v tobě aktivuje pradávnou část mozku. Tvá evoluční mise je jasná: rozsvítit, najít, netrefit, znovu rozsvítit.',
+        badges: ['Survival mode', 'Lovec‑sběrač', 'Lampičkový atlet'],
+        mantra: '„Neuteču před přírodou. Jen ji budu honit s pantoflí.“'
+      }
+    };
+
+    function getChecked(name) {
+      return document.querySelector(`input[name="${name}"]:checked`).value;
+    }
+
+    function renderProfile(profile) {
+      $('#diagnosisTitle').textContent = profile.title;
+      $('#diagnosisText').textContent = profile.text;
+      $('#mantra').textContent = profile.mantra;
+      $('#diagnosisBadges').innerHTML = profile.badges.map((badge) => `<span class="badge">${badge}</span>`).join('');
+    }
+
+    $('#biteQuiz').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const q1 = getChecked('q1');
+      const q2 = getChecked('q2');
+      const q3 = getChecked('q3');
+      let profile = profiles.chosen;
+      if (q1 === 'vsude') profile = profiles.resort;
+      if (q2 === 'ignor' || q3 === 'accept') profile = profiles.monk;
+      if (q3 === 'hunt' || q3 === 'panic') profile = profiles.hunter;
+      if (q1 === 'vsude' && q2 === 'lore') profile = profiles.resort;
+      renderProfile(profile);
+      regenerateFakeData();
+      showToast('Dominik Protocol dokončen: ' + profile.title + '.');
+    });
+  </script>
+</body>
+</html>
